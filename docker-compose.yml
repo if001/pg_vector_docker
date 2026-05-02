@@ -1,0 +1,21 @@
+services:
+  db:
+    image: pgvector/pgvector:pg18-trixie
+    container_name: pg18_pgvector
+    environment:
+      POSTGRES_USER:  admin
+      POSTGRES_PASSWORD: admin
+      POSTGRES_DB: appdb
+    ports:
+      - "5431:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - ./initdb:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d appdb"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  pgdata:
